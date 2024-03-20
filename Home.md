@@ -97,6 +97,107 @@ Se utiliza cuando queremos que el bloque de código se ejecute al menos una vez,
 Para saber más:
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/do...while
 
+# ¿Cuáles son las diferencias entre const, let y var?
+Primeramente vamos a describir las características de cada una de las variables.
+## 1. var
+var es la forma tradicional de declarar variables en JavaScript antes de la llegada de let y const. Algunas de sus características son:
+
+### Alcance de función: 
+Las variables declaradas con var tienen un alcance de función. Esto significa que están disponibles en todo el ámbito de la función en la que se declaran.
+
+### Hoisting: 
+Las declaraciones var son "levantadas" al principio de su ámbito de función, lo que significa que pueden ser utilizadas antes de que se declaren formalmente en el código.
+
+### Reasignación y redeclaración:
+ Las variables var pueden ser reasignadas y redeclaradas sin lanzar errores. Ejemplo:
+
+`var y = 10;`
+
+`y = 20; // Reasignación válida`
+
+`var y = 30; // Redeclaración válida`
+
+## Para saber más:
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var
+
+## 2. let
+let es una forma más moderna de declarar variables introducida en ECMAScript 6. Algunas de sus características son:
+
+### Alcance de bloque: 
+Las variables declaradas con let tienen un alcance de bloque. Esto significa que solo están disponibles dentro del bloque en el que se declaran.
+
+### No hoisting: 
+A diferencia de var, las declaraciones let no son izadas (hoisted) al principio de su ámbito. Intentar acceder a una variable let antes de su declaración resultará en un error de referencia.
+Ejemplo:
+
+`console.log(z); // ReferenceError: Cannot access 'z' before initialization`
+
+`let z = 15;`
+
+### No redeclaración, pero sí reasignación: 
+Las variables let no pueden ser redeclaradas en el mismo ámbito, pero sí pueden ser reasignadas.
+Ejemplo:
+
+`let w = 25;`
+
+`w = 35; // Reasignación válida`
+
+`let w = 45; // Error: Identifier 'w' has already been declared`
+
+## Para saber más:
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let
+
+## 3. const:
+
+const se utiliza para declarar variables que no cambiarán de valor después de su inicialización. Algunas de sus características son:
+
+## Alcance de bloque:
+ Al igual que let, las variables const tienen un alcance de bloque.
+
+## No hoisting: 
+Las declaraciones const no son izadas al principio de su ámbito.
+
+## Inmutabilidad: 
+Una vez que se asigna un valor a una variable const, no se puede reasignar. Sin embargo, los objetos y arreglos declarados con const todavía pueden tener sus propiedades o elementos modificados.
+
+Ejemplo:
+
+`const PI = 3.14159;`
+
+`PI = 3; // Error: Assignment to constant variable`
+
+## Declaración obligatoria: 
+
+Al declarar una variable con const, es obligatorio asignarle un valor en el mismo momento de la declaración.
+
+## Para saber más:
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var
+
+## Uso común y recomendaciones:
+
+Usa const para valores que no cambiarán después de su inicialización, como constantes matemáticas o referencias a elementos DOM.
+
+Si sabes que una variable cambiará de valor, pero no necesariamente será redeclarada, utiliza let.
+
+Evita usar var en código moderno, ya que puede tener efectos no deseados debido a su hoisting y alcance de función.
+
+En general, se recomienda priorizar const siempre que sea posible, y solo utilizar let cuando sea necesario reasignar valores.
+
+Con estas diferencias en mente, puedes elegir la opción más adecuada para tus necesidades en cada situación.
+
+
+
+
+
+
+
+
+
+
+
 
 
 
