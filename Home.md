@@ -329,6 +329,99 @@ En los ejemplos que siguen se puede ver fácilmente en que consiste la deconstru
 
 https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment
 
+# ¿Qué hace el operador de extensión en JS?
+
+El operador de extensión, también conocido como "spread operator", es una característica introducida en ECMAScript 6 (ES6) que permite expandir elementos de una matriz o propiedades de un objeto en lugares donde se esperan múltiples argumentos o elementos.
+
+## Sintaxis
+El operador de extensión se representa con tres puntos suspensivos .... Puede usarse tanto con matrices como con objetos.
+
+Para matrices: `const newArray = [...array];`
+Para objetos:  `const newObject = { ...oldObject };`
+
+## ¿Por qué se utiliza el operador de extensión?
+
+El operador de extensión se utiliza por varias razones:
+
+* Clonación de matrices y objetos: Permite crear copias independientes de matrices y objetos, evitando así los efectos secundarios de la mutación de datos.
+
+* Combinación de matrices y objetos: Facilita la combinación de elementos de matrices y propiedades de objetos en nuevos arrays y objetos.
+
+* Paso de argumentos de funciones: Permite pasar múltiples argumentos a una función de manera más concisa y legible.
+
+* Desestructuración de arrays y objetos: Se utiliza en la desestructuración de arrays y objetos para extraer elementos o propiedades específicas.
+
+## Ejemplos de uso:
+
+### Clonación de matrices y objetos:
+
+`const originalArray = [1, 2, 3];`
+
+`const cloneArray = [...originalArray];`
+
+`const originalObject = { a: 1, b: 2 };`
+
+`const cloneObject = { ...originalObject };
+
+`console.log(cloneArray); //[1, 2, 3]`
+
+`console.log(cloneObject);//{a: 1, b: 2}``
+
+### Combinación de matrices y objetos:
+
+`const array1 = [1, 2, 3];`
+
+`const array2 = [4, 5, 6];`
+
+`const combinedArray = [...array1, ...array2];`
+
+`const object1 = { a: 1, b: 2 };`
+
+`const object2 = { c: 3, d: 4 };`
+
+`const combinedObject = { ...object1, ...object2 };`
+
+`console.log(combinedArray); //[1, 2, 3, 4, 5, 6]`
+
+`console.log(combinedObject);//{a: 1, b: 2, c: 3, d: 4}`
+
+### Paso de argumentos de funciones:
+
+`const numbers = [1, 2, 3];`
+
+`const sum = (a, b, c) => a + b + c;`
+
+`console.log(sum(...numbers)); // Output: 6`
+
+### Desestructuración de arrays y objetos:
+
+`const numbers = [1, 2, 3];`
+
+`const [first, ...rest] = numbers;`
+
+`console.log(first); // Output: 1`
+
+`console.log(rest);  // Output: [2, 3]`
+
+`const person = { name: 'John', age: 30, city: 'New York' };`
+
+`const { name, ...details } = person;`
+
+`console.log(name);    // Output: John`
+
+`console.log(details); // Output: { age: 30, city: 'New York' }`
+
+Para saber más:
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+
+
+
+
+
+
+
+
 
 
 
