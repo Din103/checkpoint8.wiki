@@ -361,13 +361,9 @@ El operador de extensión se utiliza por varias razones:
 
 `const originalObject = { a: 1, b: 2 };`
 
-`const cloneObject = { ...originalObject };
+`const cloneObject = { ...originalObject };`
 
-`console.log(cloneArray); //[1, 2, 3]`
-
-`console.log(cloneObject);//{a: 1, b: 2}``
-
-### Combinación de matrices y objetos:
+### Ejemplo 2: Combinación de matrices y objetos:
 
 `const array1 = [1, 2, 3];`
 
@@ -381,11 +377,7 @@ El operador de extensión se utiliza por varias razones:
 
 `const combinedObject = { ...object1, ...object2 };`
 
-`console.log(combinedArray); //[1, 2, 3, 4, 5, 6]`
-
-`console.log(combinedObject);//{a: 1, b: 2, c: 3, d: 4}`
-
-### Paso de argumentos de funciones:
+### Ejemplo 3: Paso de argumentos de funciones:
 
 `const numbers = [1, 2, 3];`
 
@@ -393,7 +385,9 @@ El operador de extensión se utiliza por varias razones:
 
 `console.log(sum(...numbers)); // Output: 6`
 
-### Desestructuración de arrays y objetos:
+En este ejemplo, numbers es una matriz que contiene los elementos [1, 2, 3]. La función sum toma tres argumentos y devuelve su suma. Utilizando el operador de extensión ..., pasamos los elementos de la matriz numbers como argumentos individuales a la función sum. Así, sum(...numbers) es equivalente a sum(1, 2, 3), y la suma de estos números es 6.
+
+### Ejemplo 4: Desestructuración de arrays y objetos:
 
 `const numbers = [1, 2, 3];`
 
@@ -403,6 +397,8 @@ El operador de extensión se utiliza por varias razones:
 
 `console.log(rest);  // Output: [2, 3]`
 
+En este ejemplo, numbers es una matriz que contiene los elementos [1, 2, 3]. Utilizando la sintaxis de desestructuración con el operador de extensión ..., extraemos el primer elemento de la matriz en la variable first, y el resto de los elementos se agrupan en una nueva matriz llamada rest. Por lo tanto, first contendrá 1 y rest contendrá [2, 3].
+
 `const person = { name: 'John', age: 30, city: 'New York' };`
 
 `const { name, ...details } = person;`
@@ -410,6 +406,18 @@ El operador de extensión se utiliza por varias razones:
 `console.log(name);    // Output: John`
 
 `console.log(details); // Output: { age: 30, city: 'New York' }`
+
+En este caso, person es un objeto con las propiedades { name: 'John', age: 30, city: 'New York' }. Al usar la desestructuración de objetos con el operador de extensión {...}, extraemos la propiedad name en la variable name, y el resto de las propiedades se agrupan en un nuevo objeto llamado details. Así, name contendrá 'John' y details contendrá `{ age: 30, city: 'New York' }.
+
+
+
+
+
+
+
+
+
+
 
 Para saber más:
 
