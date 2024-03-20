@@ -526,6 +526,95 @@ Estos tres ejemplos muestran diferentes formas de implementar la programación o
 
 https://developer.mozilla.org/es/docs/Web/JavaScript/Introduction_to_Object-Oriented_JavaScript
 
+# ¿Qué es una promesa en JS?
+
+Una promesa en JavaScript es como una promesa en la vida real. Piensa en cuando alguien te promete hacer algo por ti en el futuro, pero no sabes exactamente cuándo lo harán. Pueden cumplir su promesa y hacer lo que dijeron, o pueden no cumplirla.
+Las promesas se usan en JavaScript para manejar tareas que pueden llevar tiempo, como cargar una imagen grande o hacer una solicitud a un servidor. En lugar de bloquear el programa mientras espera que se complete la tarea, puedes decir "prometo hacer esto y, cuando termine, haré algo más".
+
+## ¿Cómo se usa una promesa?
+Para usar una promesa, primero creas una con el constructor Promise. Luego, dentro de la promesa, colocas la tarea que quieres realizar. Puedes decidir si la tarea se completa con éxito (resuelta) o si ocurre un problema (rechazada).
+
+Luego, puedes encadenar métodos como then() y catch() para manejar lo que sucede cuando la promesa se cumple o se rechaza.
+
+## Sintaxis de una promesa
+La sintaxis básica de una promesa en JavaScript es la siguiente:
+
+`const miPromesa = new Promise((resolve, reject) => {`
+
+  `// Operación asíncrona`
+
+  `if (operacionExitosa) {`
+
+    `resolve(resultado); // Se cumple la promesa`
+
+  `} else {`
+
+    `reject(error); // Se rechaza la promesa`
+  `}`
+`});`
+
+Explicación:
+
+* Creación de la promesa: Se crea una nueva instancia de Promise, que toma una función de ejecutor como argumento. Esta función de ejecutor toma dos parámetros, resolve y reject, que son funciones proporcionadas por JavaScript para manejar el resultado de la operación asíncrona.
+
+* Operación asíncrona: Dentro de la función de ejecutor, se realiza alguna operación asíncrona. Esto puede ser cualquier tarea que lleve tiempo, como hacer una solicitud HTTP a un servidor, leer un archivo del sistema de archivos, etc.
+
+* Resolución de la promesa: Si la operación asíncrona se completa con éxito, se llama a la función resolve() con el resultado deseado como argumento. Esto cumple la promesa y pasa el resultado al siguiente manejador then() en la cadena de promesas.
+
+* Rechazo de la promesa: Si la operación asíncrona no se puede completar o se produce un error, se llama a la función reject() con un error como argumento. Esto rechaza la promesa y pasa el error al siguiente manejador catch() en la cadena de promesas.
+
+## Ejemplo:
+Imagina que le pides a un amigo que te traiga un libro de la biblioteca. No sabes exactamente cuándo lo traerá, pero confías en que lo hará. El código simula la situación de pedirle a un amigo que traiga un libro de la biblioteca utilizando una promesa en JavaScript para manejar el resultado de manera asincrónica. Esto es útil cuando se trabaja con operaciones que llevan tiempo, como hacer solicitudes a servidores o cargar archivos grandes.
+
+`const traerLibro = new Promise((resolve, reject) => {`
+
+  `// Aquí le pides a tu amigo que traiga el libro`
+
+  `setTimeout(() => {`
+
+    `const libro = 'Harry Potter';`
+
+    `if (libro) {`
+
+      `resolve(libro); // Tu amigo trajo el libro con éxito`
+
+    `} else {`
+
+      `reject('Lo siento, no pudo encontrar el libro'); // Tu amigo no pudo encontrar el libro`
+
+    `}`
+
+  `}, 3000);`
+`});`
+
+`traerLibro.then(libro => {`
+
+  `console.log('¡Tu amigo trajo el libro:', libro);`
+
+`}).catch(error => {`
+
+  `console.log('¡Hubo un problema:', error);`
+
+`});`
+
+Explicación:
+
+* Creación de la promesa: En la primera parte del código, se crea una promesa utilizando el constructor Promise. Dentro de esta promesa, se especifica la tarea que se realizará en el futuro. En este caso, la tarea es simular que un amigo traiga un libro de la biblioteca. La función dentro de la promesa toma dos argumentos, resolve y reject, que son funciones que se llaman cuando la tarea se completa con éxito o si ocurre un error, respectivamente.
+
+* Simulación de la tarea asincrónica: Dentro de la función de la promesa, se utiliza setTimeout para simular una tarea que lleva tiempo. En este caso, se simula que el amigo busca el libro en la biblioteca y tarda 3 segundos en encontrarlo. Luego, se decide si la tarea se completa con éxito (resuelta) o si ocurre un error (rechazada).
+
+* Manejo del resultado: Después de crear la promesa, se encadena el método then() para manejar el resultado cuando la promesa se cumple (es decir, cuando el libro se trae con éxito). Dentro de este método, se especifica una función que se ejecutará cuando la promesa se cumpla. En este caso, se imprime un mensaje indicando que el amigo trajo el libro.
+
+* Manejo de errores: También se encadena el método catch() para manejar cualquier error que pueda ocurrir durante la ejecución de la promesa. Dentro de este método, se especifica una función que se ejecutará si la promesa se rechaza (es decir, si ocurre un error durante la búsqueda del libro). En este caso, se imprime un mensaje indicando que hubo un problema.
+
+* Ejecución de la promesa: Finalmente, se ejecuta la promesa llamando al método then() y catch() encadenados. La promesa comienza a ejecutarse tan pronto como se crea, pero el resultado se maneja de manera asincrónica, lo que significa que el programa no se bloquea mientras espera que se complete la tarea.1. 
+
+
+
+
+
+
+
 
 
 
