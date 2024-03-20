@@ -188,6 +188,154 @@ En general, se recomienda priorizar const siempre que sea posible, y solo utiliz
 
 Con estas diferencias en mente, puedes elegir la opción más adecuada para tus necesidades en cada situación.
 
+# ¿Qué es una función de flecha?
+
+Una función de flecha es una característica introducida en ECMAScript 6 (también conocido como ES6) que proporciona una sintaxis más concisa y clara para definir funciones en JavaScript. Estas funciones se denominan "flechas" debido a la sintaxis de flecha => utilizada para definirlas.
+
+## Sintaxis
+La sintaxis básica de una función de flecha es la siguiente:
+
+`const myFunction = (param1, param2) => {`
+
+  `// Cuerpo de la función`
+
+  `return result;`
+
+`};`
+
+* myFunction: Es el nombre de la función.
+
+* (param1, param2): Parámetros de entrada de la función.
+
+* =>: Operador de flecha que separa los parámetros de la función del cuerpo de la misma.
+
+* {}: Cuerpo de la función, donde se realiza el procesamiento y se retorna un resultado opcional.
+
+## Ventajas de las funciones de flecha:
+
+* Sintaxis concisa: Las funciones de flecha eliminan la necesidad de escribir la palabra clave function, lo que hace que el código sea más limpio y legible.
+
+* this vinculado léxicamente: En las funciones de flecha, la palabra clave this se vincula léxicamente al contexto en el que se define la función, lo que significa que hereda el valor de this del ámbito contenedor (ver abajo el ejemplo 3).
+
+* No hoisting: Las funciones de flecha no tienen su propio objeto arguments ni pueden ser usadas como constructores, lo que simplifica el comportamiento de las funciones y evita algunos errores comunes.
+
+## Ejemplos de uso
+### Ejemplo 1: Función de flecha básica
+
+`const greet = () => {`
+
+  `return 'Hello, world!';`
+
+`};`
+
+`console.log(greet()); // Output: Hello, world!`
+
+### Ejemplo 2: Función de flecha con parámetros
+
+`const add = (a, b) => {`
+
+  `return a + b;`
+
+`};`
+
+`console.log(add(5, 3)); // Output: 8`
+
+
+### Ejemplo 3: Uso de funciones de flecha en métodos de objetos
+
+`const person = {`
+
+  `name: 'John',`
+
+  `greet: () => {`
+
+    `return `Hello, my name is ${this.name}`; // 'this' se refiere al ámbito global, no al objeto 'person'`
+
+  `}`
+
+`};`
+
+`console.log(person.greet()); // Output: Hello, my name is undefined`
+
+## Recomendaciones de uso:
+
+* Utiliza funciones de flecha para funciones simples y expresiones de función en línea.
+* Evita usar funciones de flecha en métodos de objetos si necesitas acceder al valor de this, ya que this se vincula léxicamente al ámbito circundante.
+* Ten en cuenta que las funciones de flecha no son adecuadas para todos los escenarios, especialmente cuando necesitas el comportamiento específico de this.
+
+## Para saber más:
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions
+
+# ¿Qué es la deconstrucción de variables?
+La deconstrucción de variables es una característica introducida en ECMAScript 6 (también conocido como ES6) que permite extraer valores de objetos y matrices de una manera más concisa y legible. Esta característica proporciona una sintaxis más elegante para asignar variables a los valores de propiedades de objetos o elementos de matrices.
+
+## Sintaxis
+
+La sintaxis básica de la deconstrucción de variables se puede dividir en dos casos principales: deconstrucción de objetos y deconstrucción de matrices.
+En los ejemplos que siguen se puede ver fácilmente en que consiste la deconstrucción de variables.
+
+### Ejemplo de deconstrucción de objetos:
+
+`const persona = { nombre: 'Juan', edad: 30, ciudad: 'Madrid' };`
+
+`const { nombre, edad } = persona;`
+
+`console.log(nombre); // Output: Juan`
+
+`console.log(edad);   // Output: 30`
+
+
+### Ejemplo de deconstrucción de matrices:
+
+`const numeros = [1, 2, 3, 4, 5];`
+
+`const [ primero, segundo ] = numeros;`
+
+`console.log(primero); // Output: 1`
+
+`console.log(segundo); // Output: 2`
+
+## Ejemplo de deconstrucción con valores predeterminados:
+
+`const { nombre = 'Anónimo', edad = 0 } = {};`
+
+`console.log(nombre); // Output: Anónimo`
+
+`console.log(edad);   // Output: 0`
+
+
+## Ventajas de la deconstrucción de variables:
+
+* Sintaxis más limpia y legible: La deconstrucción de variables permite asignar múltiples valores en una sola línea, lo que hace que el código sea más fácil de entender y mantener.
+
+* Mayor expresividad: Permite expresar de manera más clara la intención del código al descomponer objetos y matrices en sus componentes individuales.
+
+* Menos código repetitivo: Reduce la necesidad de escribir múltiples líneas de código para asignar valores a variables individuales.
+
+## Casos de uso comunes:
+
+* Procesamiento de datos de API: Al recibir datos de una API, es común utilizar la deconstrucción de variables para extraer solo la información necesaria.
+* Pasando argumentos de funciones: Al pasar objetos como argumentos de funciones, puedes extraer los valores relevantes utilizando la deconstrucción de variables.
+* Iteración de matrices de objetos: Al iterar sobre una matriz de objetos, puedes desestructurar cada objeto en sus propiedades individuales para facilitar el acceso.
+
+## Recomendaciones de uso:
+
+* Utiliza la deconstrucción de variables cuando necesites acceder a propiedades de objetos o elementos de matrices de manera más concisa.
+* Evita la deconstrucción excesiva, ya que puede hacer que el código sea menos legible si se utiliza en exceso.
+* Ten en cuenta que la deconstrucción de variables es una característica de ES6 y puede no ser compatible con todas las versiones anteriores de JavaScript.
+
+## Para saber más:
+
+https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment
+
+
+
+
+
+
+
+
 
 
 
