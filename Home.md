@@ -409,19 +409,11 @@ En este ejemplo, numbers es una matriz que contiene los elementos [1, 2, 3]. Uti
 
 En este caso, person es un objeto con las propiedades { name: 'John', age: 30, city: 'New York' }. Al usar la desestructuración de objetos con el operador de extensión {...}, extraemos la propiedad name en la variable name, y el resto de las propiedades se agrupan en un nuevo objeto llamado details. Así, name contendrá 'John' y details contendrá `{ age: 30, city: 'New York' }.
 
-
-
-
-
-
-
-
-
-
-
 Para saber más:
 
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+
+
 
 
 
