@@ -12,11 +12,11 @@ for (inicialización; condición; incremento/decremento) {
 
 
 ### Ejemplo:
-for (let i = 0; i < 5; i++) {
+`for (let i = 0; i < 5; i++) {`
 
-  console.log(i);
+  `console.log(i);`
 
-}
+`}`
 
 La inicialización define el valor inicial de la variable de control (i en el ejemplo).
 La condición es evaluada antes de cada iteración. Si es verdadera, el bucle continúa; de lo contrario, termina.
@@ -28,3 +28,79 @@ Para qué se utiliza: Se utiliza para recorrer arreglos, generar secuencias num�
 
 ### Para saber más:
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for
+
+## 2. Bucle while:
+
+El bucle while se utiliza cuando no conocemos de antemano cuántas veces queremos ejecutar el bloque de código, pero tenemos una condición que debe ser verdadera para continuar. Su sintaxis es la siguiente:
+
+`while (condición) {`
+
+  `// bloque de código a ejecutar`
+
+`}`
+
+### Ejemplo:
+`let i = 0;`
+
+`while (i < 5) {`
+
+  `console.log(i);`
+
+  `i++;`
+
+`}`
+
+La condición se evalúa antes de cada iteración. Si es verdadera (i < 5), el bucle (imprimir el valor de i) continúa; de lo contrario, termina.
+
+### Uso: 
+
+Se utiliza cuando la cantidad de iteraciones no es conocida de antemano y depende de una condición.
+
+### Para qué se utiliza: 
+
+Ideal para procesar datos mientras se cumple una condición, como leer líneas de un archivo, recibir entradas del usuario, etc.
+
+### Para saber más:
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/while
+
+## 3. Bucle do...while:
+
+El bucle do...while es similar al bucle while, pero garantiza que el bloque de código se ejecutará al menos una vez, incluso si la condición es falsa desde el principio. Su sintaxis es la siguiente:
+
+`do {`
+
+  `// bloque de código a ejecutar`
+
+`} while (condición);`
+
+Ejemplo:
+
+`let i = 0;`
+
+`do {`
+
+  `console.log(i);`
+
+  `i++;`
+
+`} while (i < 5);`
+
+El bloque de código se ejecuta una vez antes de verificar por primera vez la condición.
+A continuación la condición se evalúa después de cada iteración. Si es verdadera, el bucle continúa; de lo contrario, termina.
+
+### Uso: 
+Se utiliza cuando queremos que el bloque de código se ejecute al menos una vez, independientemente de la condición.
+
+### Para qué se utiliza: 
+Útil cuando necesitamos ejecutar una acción al menos una vez y luego repetirla mientras se cumpla una condición.
+
+Para saber más:
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/do...while
+
+
+
+
+
+
+
+
