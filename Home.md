@@ -97,7 +97,7 @@ Se utiliza cuando queremos que el bloque de código se ejecute al menos una vez,
 Para saber más:
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/do...while
 
-## Los bucles for  para trabajar con arrays:
+## 4. Bucles for para trabajar con arrays:
 
 Los bucles for son una estructura fundamental en JavaScript y se utilizan para recorrer elementos en un array de manera iterativa. Permiten ejecutar un bloque de código repetidamente, una vez para cada elemento del array. Este tipo de bucle es muy útil cuando se necesita realizar una operación sobre cada elemento de un array, como sumarlos, multiplicarlos, o realizar algún tipo de procesamiento.
 
@@ -195,9 +195,32 @@ Primeramente vamos a describir las características de cada una de las variables
 var es la forma tradicional de declarar variables en JavaScript antes de la llegada de let y const. Algunas de sus características son:
 
 ### Alcance de función: 
-Las variables declaradas con var tienen un alcance de función. Esto significa que están disponibles en todo el ámbito de la función en la que se declaran.
+
+Las variables declaradas con var tienen un alcance de función. Esto significa que están disponibles en todo el ámbito de la función en la que se declaran, pero no fuera de ella.
+
+Por ejemplo, considera el siguiente código:
+
+`function ejemplo() {`
+
+  `var x = 10;`
+
+  `console.log(x);`
+
+`}`
+
+`ejemplo(); // Output: 10`
+
+`console.log(x); // Error: x is not defined`
+
+En este caso, la variable x está declarada dentro de la función ejemplo() utilizando var. Por lo tanto, x es una variable local de esa función y solo es accesible dentro de ella. Si intentamos acceder a x fuera de la función, obtendremos un error indicando que la variable no está definida.
+
+Este comportamiento es útil para evitar la contaminación del espacio de nombres global y para mantener el código más modular y organizado. Las variables declaradas con var en funciones diferentes no entran en conflicto entre sí, ya que cada función tiene su propio ámbito de variables.
+
 
 ### Hoisting: 
+
+El hoisting es un comportamiento en JavaScript donde las declaraciones de variables (pero no las asignaciones) son "elevadas" o movidas al principio de su ámbito de función o script. Esto significa que puedes utilizar una variable antes de que se declare formalmente en el código, aunque en realidad la declaración de la variable se mueva al principio del ámbito de la función o script durante la fase de compilación.
+
 Las declaraciones var son "levantadas" al principio de su ámbito de función, lo que significa que pueden ser utilizadas antes de que se declaren formalmente en el código.
 
 ### Reasignación y redeclaración:
@@ -348,6 +371,44 @@ La sintaxis básica de una función de flecha es la siguiente:
 `};`
 
 `console.log(person.greet()); // Output: Hello, my name is undefined`
+
+Explicación:
+* Person es un objeto con una propiedad name que tiene el valor 'John' y un método greet que se define como una función de flecha (() => {...}). Sin embargo, hay un problema con el uso de la función de flecha en este contexto.
+
+* Cuando se define una función de flecha dentro de un objeto, this en el cuerpo de la función no se refiere al objeto en sí, sino al ámbito léxico circundante en el que se definió la función. En este caso, la función de flecha se define dentro del objeto person, pero debido a que las funciones de flecha no tienen su propio contexto this, this se refiere al ámbito global en lugar del objeto person.
+
+* Entonces, cuando la función greet intenta acceder a this.name, this se refiere al ámbito global, donde no hay una propiedad name, lo que resulta en undefined.
+
+### Ejemplo 4: uso de función flecha con this:
+
+`function Invoice(subTotal) {`
+
+  `this.taxRate = 0.06;`
+
+  `this.subTotal = subTotal;`
+
+  `this.total = setInterval(() => {`
+
+    `console.log((this.taxRate * this.subTotal) + this.subTotal);`
+
+  `}, 2000);`
+
+`}`
+
+`const inv = new Invoice(200);`
+
+Explicación:
+
+* Se define una función constructora Invoice que se utiliza para crear objetos de factura. La función toma un parámetro subTotal, que representa el subtotal de la factura.
+
+* Dentro de la función constructora, se inicializan las propiedades taxRate y subTotal del objeto factura con los valores proporcionados. Además, se define una propiedad total, que se establece utilizando setInterval. Esto significa que cada 2000 milisegundos (2 segundos), se ejecutará una función de flecha que calcula el total de la factura y lo imprime en la consola.
+
+* La función de flecha utiliza el contexto léxico de la función Invoice, por lo que this dentro de la función de flecha se refiere al objeto de factura creado por new Invoice(). Por lo tanto, puede acceder a las propiedades taxRate y subTotal del objeto de factura y calcular el total correctamente.
+
+* Finalmente, se crea un objeto de factura inv con un subtotal de 200. Esto iniciará el proceso de intervalo, y cada 2 segundos se imprimirá el total de la factura en la consola.
+
+* Es importante tener en cuenta que, debido al uso de setInterval, el proceso de impresión del total de la factura continuará indefinidamente hasta que se limpie el intervalo o se cierre la aplicación.
+
 
 ## Recomendaciones de uso:
 
