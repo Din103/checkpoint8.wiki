@@ -609,6 +609,71 @@ Explicación:
 
 * Ejecución de la promesa: Finalmente, se ejecuta la promesa llamando al método then() y catch() encadenados. La promesa comienza a ejecutarse tan pronto como se crea, pero el resultado se maneja de manera asincrónica, lo que significa que el programa no se bloquea mientras espera que se complete la tarea.1. 
 
+# ¿Qué hacen async y await por nosotros?
+
+Para entender lo que hacer async y await por nosotros primero hay que tener claro el concepto de asincronía. La asincronía es como esperar en fila en una cafetería ocupada. No sabes cuánto tiempo llevará obtener tu café porque puede haber muchas personas delante de ti. En JavaScript, cuando realizamos operaciones como cargar datos de un servidor o leer un archivo, también podemos tener que esperar un tiempo indefinido.
+Para ayudar a lidiar con esta incertidumbre, JavaScript introdujo Async/Await, que es como tener un ayudante en la cafetería que te avisa cuando tu café está listo, para que no tengas que quedarte esperando en la fila.
+
+La asincronía es fundamental en JavaScript, especialmente en operaciones como solicitudes a servidores, lecturas de archivos y otras tareas que pueden llevar tiempo. Anteriormente, manejar la asincronía en JavaScript solía ser complicado y conducía a un código difícil de entender y mantener. Sin embargo, con la introducción de las palabras clave async y await, la programación asincrónica se ha vuelto más fácil y legible.
+
+Entonces async y await son características de JavaScript que permiten escribir código asincrónico de forma síncrona, sin bloquear el hilo de ejecución. Proporcionan una forma más limpia y legible de trabajar con promesas, que son una forma de manejar operaciones asíncronas en JavaScript.
+
+## ¿Por qué se utilizan entonces Async/Await?
+
+* Facilita la comprensión: Con Async/Await, el código asincrónico se ve más parecido al código síncrono regular que estamos acostumbrados a ver. Esto hace que sea mucho más fácil de entender, especialmente para quienes están aprendiendo.
+
+* Hace que manejar errores sea más fácil: Con Async/Await, podemos usar bloques try/catch normales para manejar errores, en lugar de tener que usar devoluciones de llamada complicadas.
+
+* Evita el "Callback Hell": Antes de Async/Await, teníamos que anidar múltiples devoluciones de llamada una dentro de otra, lo que dificultaba seguir el flujo del código. Con Async/Await, esto se simplifica.
+
+## Sintaxis de Async/Await
+
+La sintaxis de Async/Await es simple:
+
+* async: Se coloca antes de una función para indicar que la función devuelve una promesa y puede contener operaciones asincrónicas. Esto hace que la función sea asíncrona.
+
+* await: Se utiliza dentro de una función async para esperar la resolución de una promesa. Permite pausar la ejecución del código hasta que la promesa se resuelva, lo que hace que el código sea síncrono.
+
+## Ejemplo de Uso:
+
+Supongamos que queremos obtener datos de un servidor y luego mostrarlos en nuestra página web. Sin Async/Await, tendríamos que escribir mucho código complicado. Pero con Async/Await, el código es mucho más sencillo y fácil de entender:
+
+`async function obtenerDatos() {`
+
+  `try {`
+
+    `const respuesta = await fetch('https://api.ejemplo.com/datos');`
+
+    `const datos = await respuesta.json();`
+
+    `console.log(datos);`
+
+  `} catch (error) {`
+
+    `console.error('Error al obtener datos:', error);`
+
+  `}`
+`}`
+
+`obtenerDatos();`
+
+Vamos a analizar el código paso a paso:
+1.	Declaración de la función asincrónica: La función obtenerDatos está declarada con la palabra clave async, lo que indica que será una función asincrónica. Esto nos permite utilizar el operador await dentro de ella para esperar que las promesas se resuelvan antes de continuar con la ejecución del código.
+2.	Bloque try-catch: Dentro de la función, tenemos un bloque try-catch. Esto nos permite manejar los errores de manera controlada. El bloque try contiene el código que puede generar errores, y el bloque catch se ejecuta si se produce un error durante la ejecución del código en el bloque try.
+3.	Solicitud de datos: Dentro del bloque try, se hace una solicitud a una API utilizando la función fetch. Esta función devuelve una promesa que resuelve la respuesta HTTP de la solicitud.
+4.	Parseo de la respuesta: Utilizamos el operador await para esperar a que la promesa devuelta por fetch se resuelva. Una vez que se resuelve, llamamos al método json() en la respuesta para obtener los datos en formato JSON. También utilizamos await aquí para esperar a que esta promesa se resuelva antes de continuar.
+5.	Manejo de datos: Después de que la promesa se resuelve y obtenemos los datos, los mostramos en la consola utilizando console.log.
+6.	Manejo de errores: Si ocurre algún error durante la solicitud de datos o el parseo de la respuesta, el control pasa al bloque catch. Aquí, imprimimos el error en la consola para depurar y manejar adecuadamente el problema.
+7.	Llamada a la función: Finalmente, llamamos a la función obtenerDatos() para iniciar el proceso de obtener y mostrar los datos.
+En resumen, este código utiliza funciones asincrónicas (async) y el operador await para manejar operaciones asíncronas de manera más fácil y legible, mientras controla los errores de manera efectiva con un bloque try-catch. Esto es útil cuando necesitas hacer solicitudes a APIs u operaciones asíncronas en JavaScript de manera ordenada y manejable.
+
+## Para saber más:
+
+https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Statements/async_function
+
+
+
+
 
 
 
